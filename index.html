@@ -1,0 +1,728 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e83d4f">
+<title>豪豪的冒險手冊｜福岡 6 天 5 夜</title>
+
+<style>
+:root {
+  --red:#e83d4f;
+  --red-dark:#c9253a;
+  --yellow:#ffd85b;
+  --blue:#4b9fd8;
+  --ink:#283044;
+  --muted:#687386;
+  --paper:#fffdf8;
+  --line:#f0d9d8;
+  --green:#48a879;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:linear-gradient(180deg,#fff0ef 0,#fffaf0 330px,#f7f8fc 100%);
+  font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;
+  color:var(--ink);
+  line-height:1.65;
+}
+a { color:#b51e36; text-decoration:none; }
+a:hover { text-decoration:underline; }
+.wrap { max-width:1050px; margin:auto; padding:22px 16px 60px; }
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(125deg,#e83d4f,#f36f69 62%,#f6a35b);
+  border-radius:28px;
+  padding:28px;
+  color:white;
+  box-shadow:0 14px 35px #bd35402b;
+}
+.hero:after {
+  content:"";
+  position:absolute;
+  width:210px;height:210px;
+  border:20px solid #ffffff24;
+  border-radius:50%;
+  right:-52px;top:-70px;
+}
+.kicker { font-size:.78rem;letter-spacing:.14em;font-weight:800; }
+.hero h1 { font-size:clamp(2rem,6vw,3.3rem);line-height:1.15;margin:8px 0; }
+.hero p { margin:8px 0 0;max-width:650px; }
+.companions {
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;
+}
+.companion {
+  display:flex;align-items:center;gap:8px;
+  background:#ffffff25;border:1px solid #ffffff66;
+  border-radius:14px;padding:8px 13px;font-weight:800;
+}
+.companion span:first-child { font-size:1.6rem; }
+
+.quick {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:10px;margin:16px 0;
+}
+.tile {
+  background:white;border:1px solid var(--line);
+  border-radius:16px;padding:12px;
+}
+.tile b { display:block;font-size:.9rem; }
+.tile span { font-size:.8rem;color:var(--muted); }
+
+.progress { height:9px;background:#f4e5e5;border-radius:99px;overflow:hidden; }
+.progress>div {
+  height:100%;background:linear-gradient(90deg,var(--red),#ffb24f);
+  width:0;transition:.25s;
+}
+
+.tabs {
+  display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px;
+  position:sticky;top:0;background:#fffaf0ed;
+  z-index:5;backdrop-filter:blur(10px);
+}
+.tab {
+  border:1px solid #f1c9ca;background:white;
+  border-radius:999px;padding:9px 14px;
+  white-space:nowrap;font-weight:750;color:var(--ink);cursor:pointer;
+}
+.tab.active { background:var(--red);border-color:var(--red);color:white; }
+
+.panel { display:none; }
+.panel.active { display:block; }
+
+.card {
+  background:white;border:1px solid #eee2df;
+  border-radius:20px;padding:18px;margin:12px 0;
+  box-shadow:0 5px 18px #25324a08;
+}
+.card h2,.card h3 { margin:0 0 10px; }
+.dayhead { display:flex;align-items:center;gap:12px;margin-bottom:12px; }
+.daynum {
+  width:52px;height:52px;flex:0 0 52px;
+  border-radius:16px;background:#fff0ef;color:var(--red);
+  display:grid;place-items:center;font-weight:900;
+}
+.tag {
+  display:inline-block;border-radius:999px;padding:3px 9px;
+  font-size:.75rem;font-weight:800;background:#fff1cf;
+  color:#805900;margin:2px 4px 2px 0;
+}
+.tag.red { background:#ffe6e8;color:#b51e36; }
+.tag.blue { background:#e7f4ff;color:#23638f; }
+.tag.green { background:#e7f7ef;color:#26734d; }
+
+.timeline {
+  border-left:3px solid #ffd1d4;
+  margin:12px 0 4px 9px;padding-left:18px;
+}
+.event { position:relative;padding:0 0 16px; }
+.event:before {
+  content:"";position:absolute;width:11px;height:11px;
+  border-radius:50%;background:var(--red);
+  left:-25px;top:7px;border:3px solid white;
+  box-shadow:0 0 0 2px #ffd1d4;
+}
+.btn {
+  display:inline-block;background:#fff4f3;
+  border:1px solid #f5c7c9;border-radius:12px;
+  padding:8px 11px;font-weight:700;margin:5px 5px 0 0;
+}
+.btn.primary { background:var(--red);border-color:var(--red);color:white; }
+
+.grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+.mini { border:1px solid #f0e3e0;border-radius:16px;padding:14px;background:#fff; }
+.mini h3 { font-size:1rem;margin:0 0 5px; }
+.muted { color:var(--muted);font-size:.88rem; }
+.notice {
+  background:#fff8df;border-left:4px solid var(--yellow);
+  padding:11px 13px;border-radius:10px;font-size:.9rem;margin-top:12px;
+}
+.shopmark {
+  display:inline-flex;align-items:center;gap:5px;
+  background:#e9f7ee;color:#237349;
+  padding:4px 8px;border-radius:8px;
+  font-size:.76rem;font-weight:850;
+}
+.checkrow {
+  display:flex;gap:9px;align-items:flex-start;
+  padding:8px 0;border-bottom:1px solid #f3eeee;
+}
+.checkrow input { accent-color:var(--red);width:18px;height:18px;margin-top:5px; }
+.checkrow.done label { text-decoration:line-through;color:#9aa2af; }
+.character {
+  display:flex;align-items:center;gap:14px;
+  padding:14px;background:#f8faff;
+  border:1px solid #e5eaf6;border-radius:16px;margin:10px 0;
+}
+.character .emoji { font-size:2.4rem; }
+footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
+
+@media(max-width:700px) {
+  .quick { grid-template-columns:repeat(2,1fr); }
+  .grid { grid-template-columns:1fr; }
+  .hero { padding:23px 20px; }
+  .wrap { padding:14px 12px 45px; }
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">POKÉMON TRAVEL JOURNAL · KYUSHU</div>
+  <h1>⚪ 豪豪的冒險手冊</h1>
+  <p>1/4－1/9・福岡 6 天 5 夜<br>
+  帶著寶可夢夥伴，一起探索九州、收集旅行回憶！</p>
+
+  <div class="companions">
+    <div class="companion"><span>🐺</span><span>路卡利歐 Lucario</span></div>
+    <div class="companion"><span>🐸</span><span>泡泡呱蛙 Froakie</span></div>
+  </div>
+</header>
+
+<section class="quick">
+  <div class="tile">
+    <b>✈️ 去程 JX840</b>
+    <span>1/4 桃園 14:45 → 福岡 18:00</span>
+  </div>
+  <div class="tile">
+    <b>✈️ 回程 JX841</b>
+    <span>1/9 福岡 19:10 → 桃園 20:50</span>
+  </div>
+  <div class="tile">
+    <b>🏨 住宿</b>
+    <span>The BREAKFAST HOTEL 福岡中洲</span>
+  </div>
+  <div class="tile">
+    <b>🎒 旅程進度</b>
+    <span id="progressText">已完成 0 項</span>
+    <div class="progress"><div id="progressBar"></div></div>
+  </div>
+</section>
+
+<nav class="tabs" aria-label="行程日期">
+  <button class="tab active" data-tab="d1">1/4 抵達</button>
+  <button class="tab" data-tab="d2">1/5 由布院</button>
+  <button class="tab" data-tab="d3">1/6 阿蘇</button>
+  <button class="tab" data-tab="d4">1/7 天神</button>
+  <button class="tab" data-tab="d5">1/8 太宰府</button>
+  <button class="tab" data-tab="d6">1/9 回程</button>
+  <button class="tab" data-tab="extras">🍜 備選圖鑑</button>
+</nav>
+
+<main>
+
+<!-- DAY 1 -->
+<section class="panel active" id="d1">
+  <div class="card">
+    <div class="dayhead">
+      <div class="daynum">DAY 1</div>
+      <div>
+        <h2>1/4｜桃園出發・抵達福岡</h2>
+        <span class="tag red">移動日</span>
+        <span class="tag blue">星宇航空</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="event">
+        <b>14:45｜桃園起飛</b>
+        <div class="muted">星宇航空 JX840・TPE → FUK</div>
+      </div>
+      <div class="event">
+        <b>18:00｜抵達福岡</b>
+        <div class="muted">抵達後前往飯店、辦理入住。</div>
+      </div>
+      <div class="event">
+        <b>住宿｜The BREAKFAST HOTEL 福岡中洲</b>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=The+BREAKFAST+HOTEL+Fukuoka+Nakasu">
+          📍 飯店地圖
+        </a>
+      </div>
+    </div>
+    <div class="notice">第一天以順利抵達、入住和休息為主，晚餐保留彈性。</div>
+  </div>
+</section>
+
+<!-- DAY 2 -->
+<section class="panel" id="d2">
+  <div class="card">
+    <div class="dayhead">
+      <div class="daynum">DAY 2</div>
+      <div>
+        <h2>1/5｜由布院＋九州動物園</h2>
+        <span class="tag">一日跟團</span>
+        <span class="tag red">早起集合</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="event">
+        <b>08:15｜集合</b>
+        <div>博多站筑紫口・東方飯店旁 Lawson 附近</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Oriental+Hotel+Fukuoka+Hakata+Station+Chikushi+Exit">
+          📍 集合地點地圖
+        </a>
+      </div>
+      <div class="event">
+        <b>白天｜由布院＋九州動物園</b>
+        <div class="muted">依一日團安排遊覽。</div>
+      </div>
+      <div class="event">
+        <b>約 19:00｜跟團結束</b>
+        <div class="muted">回到福岡後視體力安排晚間活動。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🛍️ 博多丸井 2F｜角色商店巡禮</h3>
+    <div class="grid">
+      <div class="mini">
+        <h3><span class="shopmark">寶可夢</span> Pokémon Center FUKUOKA</h3>
+        <div class="muted">博多丸井 2F｜官方寶可夢商店</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://shop.pokemon.co.jp/en/shop/pokemoncenter-fukuoka/">
+          官方店舖資訊
+        </a>
+      </div>
+      <div class="mini">
+        <h3><span class="shopmark">哥吉拉</span> ゴジラ・ストア</h3>
+        <div class="muted">博多地區角色商店資訊，樓層及營業狀況請出發前確認。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://tohoentertainmentonline.com/shop/pages/godzilla-officialstore.aspx">
+          官方商店列表
+        </a>
+      </div>
+    </div>
+    <a class="btn primary" target="_blank" rel="noopener"
+      href="https://www.google.com/maps/search/?api=1&query=Hakata+Marui+Fukuoka">
+      📍 博多丸井地圖
+    </a>
+    <div class="notice">
+      跟團約 19:00 才結束，角色商店先列為有體力再去的候選。
+      實際營業時間以店家公告為準。
+    </div>
+  </div>
+</section>
+
+<!-- DAY 3 -->
+<section class="panel" id="d3">
+  <div class="card">
+    <div class="dayhead">
+      <div class="daynum">DAY 3</div>
+      <div>
+        <h2>1/6｜阿蘇山＋高千穗</h2>
+        <span class="tag">一日跟團</span>
+        <span class="tag red">早起集合</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="event">
+        <b>07:50｜集合</b>
+        <div>博多站筑紫口・東方飯店旁</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Oriental+Hotel+Fukuoka+Hakata+Station+Chikushi+Exit">
+          📍 集合地點地圖
+        </a>
+      </div>
+      <div class="event">
+        <b>白天｜阿蘇山＋高千穗</b>
+        <div class="muted">依跟團安排遊覽。</div>
+      </div>
+      <div class="event">
+        <b>約 18:00｜跟團結束</b>
+        <div class="muted">晚間保留彈性，回飯店休息或自由活動。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 4 -->
+<section class="panel" id="d4">
+  <div class="card">
+    <div class="dayhead">
+      <div class="daynum">DAY 4</div>
+      <div>
+        <h2>1/7｜大濠公園＋天神逛街</h2>
+        <span class="tag green">景點</span>
+        <span class="tag">自由購物</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="mini">
+        <h3>🌳 大濠公園</h3>
+        <div class="muted">湖畔散步、拍照、享受悠閒時光。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Ohori+Park+Fukuoka">
+          📍 地圖導航
+        </a>
+      </div>
+      <div class="mini">
+        <h3>🛍️ 天神商圈</h3>
+        <div class="muted">百貨、潮流服飾、選物、電器。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Tenjin+Fukuoka+Shopping">
+          📍 商圈地圖
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🛒 天神購物區域</h3>
+    <p class="muted">可依喜好安排百貨與特色商店，以下為逛街區域參考。</p>
+    <div class="grid">
+      <div class="mini">
+        <h3>天神地下街</h3>
+        <div class="muted">服飾、雜貨、伴手禮。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Tenjin+Chikagai">
+          📍 地圖
+        </a>
+      </div>
+      <div class="mini">
+        <h3>PARCO／岩田屋／大丸</h3>
+        <div class="muted">百貨、動漫周邊、流行品牌。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Tenjin+PARCO">
+          📍 天神百貨地圖
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🍜 天神附近美食｜自由選擇</h3>
+    <p class="muted">以下是備選清單，不代表一定要排進當天行程。</p>
+    <div class="grid">
+      <div class="mini">
+        <h3>Shin Shin 拉麵</h3>
+        <div class="muted">博多豚骨拉麵。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=ShinShin+Tenjin+Fukuoka">
+          📍 店家地圖
+        </a>
+      </div>
+      <div class="mini">
+        <h3>牛腸鍋（もつ鍋）</h3>
+        <div class="muted">福岡特色鍋物，店名待確認。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=motsunabe+Fukuoka">
+          📍 搜尋牛腸鍋
+        </a>
+      </div>
+    </div>
+    <div class="mini" style="margin-top:12px">
+      <h3>The Full Full Hakata</h3>
+      <div class="muted">明太子法國麵包｜博多／祇園地區，不在天神站旁。</div>
+      <a class="btn" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=The+Full+Full+Hakata+9-3+Gionmachi">
+        📍 地圖導航
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DAY 5 -->
+<section class="panel" id="d5">
+  <div class="card">
+    <div class="dayhead">
+      <div class="daynum">DAY 5</div>
+      <div>
+        <h2>1/8｜太宰府＋竈門神社＋藥院</h2>
+        <span class="tag green">神社巡禮</span>
+        <span class="tag">購物</span>
+        <span class="tag red">燒肉晚餐</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="event">
+        <b>上午｜太宰府天滿宮</b>
+        <div class="muted">參拜、欣賞神社建築，逛逛表參道及特色商店。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Dazaifu+Tenmangu">
+          📍 太宰府天滿宮地圖
+        </a>
+      </div>
+
+      <div class="event">
+        <b>上午至中午｜寶滿宮竈門神社</b>
+        <div class="muted">從太宰府前往竈門神社，參拜並欣賞周邊景色。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Kamado+Shrine+Dazaifu">
+          📍 竈門神社地圖
+        </a>
+      </div>
+
+      <div class="event">
+        <b>下午｜藥院站周邊</b>
+        <div class="muted">返回福岡市區，前往 BBB POTTERS 逛街、選物。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=BBB+POTTERS+Fukuoka">
+          📍 BBB POTTERS 地圖
+        </a>
+      </div>
+
+      <div class="event">
+        <b>晚上｜nikuichi 燒肉</b>
+        <div class="muted">
+          地址：日本〒810-0022 Fukuoka, Chuo Ward,
+          Yakuin, 3 Chome−16−34
+        </div>
+        <a class="btn primary" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=nikuichi+3-16-34+Yakuin+Fukuoka">
+          📍 餐廳導航
+        </a>
+      </div>
+    </div>
+
+    <div class="notice">
+      太宰府天滿宮與竈門神社安排在同一天，建議預留兩處之間的交通時間。
+      下午回到藥院後再逛 BBB POTTERS，晚上前往 nikuichi 用餐。
+    </div>
+  </div>
+</section>
+
+<!-- DAY 6 -->
+<section class="panel" id="d6">
+  <div class="card">
+    <div class="dayhead">
+      <div class="daynum">DAY 6</div>
+      <div>
+        <h2>1/9｜櫛田神社・福岡返回桃園</h2>
+        <span class="tag green">市區參拜</span>
+        <span class="tag red">回程日</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="event">
+        <b>上午｜櫛田神社</b>
+        <div class="muted">安排在回程日參拜，欣賞博多代表性神社與裝飾山笠。</div>
+        <a class="btn" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Kushida+Shrine+Fukuoka">
+          📍 櫛田神社地圖
+        </a>
+      </div>
+
+      <div class="event">
+        <b>中午至下午｜自由活動、取行李</b>
+        <div class="muted">可在飯店附近用餐，並預留時間取行李、前往機場。</div>
+      </div>
+
+      <div class="event">
+        <b>19:10｜福岡起飛</b>
+        <div class="muted">星宇航空 JX841・FUK → TPE</div>
+      </div>
+
+      <div class="event">
+        <b>20:50｜抵達桃園</b>
+        <div class="muted">旅程結束！</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      回程日建議不要把市區行程排得太滿。
+      請預留前往福岡機場、航空公司報到及安檢時間；
+      實際報到櫃檯與截止時間以航空公司通知為準。
+    </div>
+  </div>
+</section>
+
+<!-- EXTRAS -->
+<section class="panel" id="extras">
+  <div class="card">
+    <div class="dayhead">
+      <div class="daynum">DEX</div>
+      <div>
+        <h2>備選圖鑑｜不綁定日期</h2>
+        <span class="tag">想吃再吃・有空再逛</span>
+      </div>
+    </div>
+
+    <h3>🍴 美食候選</h3>
+    <div class="checkrow">
+      <input type="checkbox" class="task">
+      <label><b>Shin Shin</b>｜博多拉麵・天神候選
+        <a target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=ShinShin+Tenjin+Fukuoka">地圖</a>
+      </label>
+    </div>
+    <div class="checkrow">
+      <input type="checkbox" class="task">
+      <label><b>牛腸鍋</b>｜福岡特色料理，店名待確認
+        <a target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=motsunabe+Fukuoka">搜尋</a>
+      </label>
+    </div>
+    <div class="checkrow">
+      <input type="checkbox" class="task">
+      <label><b>The Full Full Hakata</b>｜明太子法國麵包
+        <a target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=The+Full+Full+Hakata">地圖</a>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎮 角色商店／主題景點</h3>
+
+    <div class="mini">
+      <h3><span class="shopmark">寶可夢</span> Pokémon Center FUKUOKA</h3>
+      <div class="muted">博多丸井 2F｜官方寶可夢商店。</div>
+      <a class="btn" target="_blank" rel="noopener"
+        href="https://shop.pokemon.co.jp/en/shop/pokemoncenter-fukuoka/">
+        官方資訊
+      </a>
+      <a class="btn" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=Hakata+Marui+Fukuoka">
+        📍 地圖
+      </a>
+    </div>
+
+    <div class="mini" style="margin-top:10px">
+      <h3><span class="shopmark">哥吉拉</span> ゴジラ・ストア</h3>
+      <div class="muted">福岡角色商店資訊，實際店址與營業狀況請出發前確認。</div>
+      <a class="btn" target="_blank" rel="noopener"
+        href="https://tohoentertainmentonline.com/shop/pages/godzilla-officialstore.aspx">
+        官方商店列表
+      </a>
+    </div>
+
+    <div class="mini" style="margin-top:10px">
+      <h3><span class="shopmark">麵包超人</span> 福岡麵包超人兒童博物館</h3>
+      <div class="muted">
+        博多 Riverain 5F–6F｜館內有角色商品店與主題設施。
+        購物及入館規定請以官方公告為準。
+      </div>
+      <a class="btn" target="_blank" rel="noopener"
+        href="https://www.fukuoka-anpanman.jp/en/">
+        官方網站
+      </a>
+      <a class="btn" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Anpanman+Children%27s+Museum">
+        📍 地圖
+      </a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🐾 豪豪的旅行夥伴</h3>
+
+    <div class="character">
+      <div class="emoji">🐺</div>
+      <div>
+        <b>路卡利歐 Lucario</b>
+        <div class="muted">波導的勇者！負責守護旅程、陪伴豪豪探索福岡。</div>
+      </div>
+    </div>
+
+    <div class="character">
+      <div class="emoji">🐸</div>
+      <div>
+        <b>泡泡呱蛙 Froakie</b>
+        <div class="muted">活力滿滿的旅行夥伴，負責收集美食與景點回憶！</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>☑️ 自訂旅行待辦</h3>
+    <p class="muted">勾選狀態會保存在目前瀏覽器，重新開啟仍可保留。</p>
+
+    <div class="checkrow">
+      <input type="checkbox" class="task">
+      <label>確認護照、機票與訂房資料</label>
+    </div>
+    <div class="checkrow">
+      <input type="checkbox" class="task">
+      <label>確認 1/5、1/6 跟團憑證與集合位置</label>
+    </div>
+    <div class="checkrow">
+      <input type="checkbox" class="task">
+      <label>確認 nikuichi 是否需要訂位</label>
+    </div>
+    <div class="checkrow">
+      <input type="checkbox" class="task">
+      <label>確認太宰府與竈門神社交通方式</label>
+    </div>
+    <div class="checkrow">
+      <input type="checkbox" class="task">
+      <label>出發前確認景點與商店營業資訊</label>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  豪豪的冒險手冊 · Pokémon-inspired travel journal<br>
+  祝豪豪、路卡利歐與泡泡呱蛙旅途愉快！<br>
+  <small>行程時間保留彈性，景點及商店資訊請以出發前官方公告為準。</small>
+</footer>
+
+</div>
+
+<script>
+/* 每日行程切換 */
+const tabs = [...document.querySelectorAll('.tab')];
+const panels = [...document.querySelectorAll('.panel')];
+
+tabs.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabs.forEach(b => b.classList.toggle('active', b === btn));
+    panels.forEach(p =>
+      p.classList.toggle('active', p.id === btn.dataset.tab)
+    );
+
+    window.scrollTo({
+      top: document.querySelector('.tabs').offsetTop - 8,
+      behavior: 'smooth'
+    });
+  });
+});
+
+/* 待辦事項與進度儲存 */
+const checks = [...document.querySelectorAll('.task')];
+
+checks.forEach((c, i) => {
+  const key = 'haoPokemonAdventureTask' + i;
+
+  c.checked = localStorage.getItem(key) === '1';
+
+  c.addEventListener('change', () => {
+    localStorage.setItem(key, c.checked ? '1' : '0');
+    updateProgress();
+  });
+});
+
+function updateProgress() {
+  const done = checks.filter(c => c.checked).length;
+  const total = checks.length;
+
+  document.getElementById('progressText').textContent =
+    `已完成 ${done} / ${total} 項`;
+
+  document.getElementById('progressBar').style.width =
+    (total ? done / total * 100 : 0) + '%';
+
+  checks.forEach(c => {
+    c.closest('.checkrow')?.classList.toggle('done', c.checked);
+  });
+}
+
+updateProgress();
+</script>
+
+</body>
+</html>
