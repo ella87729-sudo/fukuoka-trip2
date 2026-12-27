@@ -5,105 +5,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e83d4f">
-<title>豪豪的冒險手冊｜福岡 6 天 5 夜</title>
-
+<title>Qian&amp; Rain 的冒險手冊｜福岡 6 天 5 夜</title>
 <style>
 :root {
-  --red:#e83d4f;
-  --red-dark:#c9253a;
-  --yellow:#ffd85b;
-  --blue:#4b9fd8;
-  --ink:#283044;
-  --muted:#687386;
-  --paper:#fffdf8;
-  --line:#f0d9d8;
-  --green:#48a879;
+  --red:#e83d4f; --red-dark:#c9253a; --yellow:#ffd85b;
+  --blue:#4b9fd8; --ink:#283044; --muted:#687386;
+  --paper:#fffdf8; --line:#f0d9d8; --green:#48a879;
 }
 * { box-sizing:border-box; }
 body {
   margin:0;
   background:linear-gradient(180deg,#fff0ef 0,#fffaf0 330px,#f7f8fc 100%);
   font-family:system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;
-  color:var(--ink);
-  line-height:1.65;
+  color:var(--ink); line-height:1.65;
 }
 a { color:#b51e36; text-decoration:none; }
 a:hover { text-decoration:underline; }
 .wrap { max-width:1050px; margin:auto; padding:22px 16px 60px; }
-
 .hero {
-  position:relative;
-  overflow:hidden;
+  position:relative; overflow:hidden;
   background:linear-gradient(125deg,#e83d4f,#f36f69 62%,#f6a35b);
-  border-radius:28px;
-  padding:28px;
-  color:white;
+  border-radius:28px; padding:28px; color:white;
   box-shadow:0 14px 35px #bd35402b;
 }
 .hero:after {
-  content:"";
-  position:absolute;
-  width:210px;height:210px;
-  border:20px solid #ffffff24;
-  border-radius:50%;
+  content:""; position:absolute; width:210px;height:210px;
+  border:20px solid #ffffff24; border-radius:50%;
   right:-52px;top:-70px;
 }
 .kicker { font-size:.78rem;letter-spacing:.14em;font-weight:800; }
 .hero h1 { font-size:clamp(2rem,6vw,3.3rem);line-height:1.15;margin:8px 0; }
 .hero p { margin:8px 0 0;max-width:650px; }
-.companions {
-  display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;
-}
+.companions { display:flex;gap:10px;flex-wrap:wrap;margin-top:18px; }
 .companion {
   display:flex;align-items:center;gap:8px;
   background:#ffffff25;border:1px solid #ffffff66;
   border-radius:14px;padding:8px 13px;font-weight:800;
 }
 .companion span:first-child { font-size:1.6rem; }
-
 .quick {
   display:grid;grid-template-columns:repeat(4,1fr);
   gap:10px;margin:16px 0;
 }
-.tile {
-  background:white;border:1px solid var(--line);
-  border-radius:16px;padding:12px;
-}
+.tile { background:white;border:1px solid var(--line);border-radius:16px;padding:12px; }
 .tile b { display:block;font-size:.9rem; }
 .tile span { font-size:.8rem;color:var(--muted); }
-
 .progress { height:9px;background:#f4e5e5;border-radius:99px;overflow:hidden; }
 .progress>div {
   height:100%;background:linear-gradient(90deg,var(--red),#ffb24f);
   width:0;transition:.25s;
 }
-
 .tabs {
   display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px;
   position:sticky;top:0;background:#fffaf0ed;
   z-index:5;backdrop-filter:blur(10px);
 }
 .tab {
-  border:1px solid #f1c9ca;background:white;
-  border-radius:999px;padding:9px 14px;
-  white-space:nowrap;font-weight:750;color:var(--ink);cursor:pointer;
+  border:1px solid #f1c9ca;background:white;border-radius:999px;
+  padding:9px 14px;white-space:nowrap;font-weight:750;
+  color:var(--ink);cursor:pointer;
 }
 .tab.active { background:var(--red);border-color:var(--red);color:white; }
-
 .panel { display:none; }
 .panel.active { display:block; }
-
 .card {
-  background:white;border:1px solid #eee2df;
-  border-radius:20px;padding:18px;margin:12px 0;
-  box-shadow:0 5px 18px #25324a08;
+  background:white;border:1px solid #eee2df;border-radius:20px;
+  padding:18px;margin:12px 0;box-shadow:0 5px 18px #25324a08;
 }
 .card h2,.card h3 { margin:0 0 10px; }
 .dayhead { display:flex;align-items:center;gap:12px;margin-bottom:12px; }
 .daynum {
-  width:52px;height:52px;flex:0 0 52px;
-  border-radius:16px;background:#fff0ef;color:var(--red);
-  display:grid;place-items:center;font-weight:900;
+  width:52px;height:52px;flex:0 0 52px;border-radius:16px;
+  background:#fff0ef;color:var(--red);display:grid;
+  place-items:center;font-weight:900;
 }
 .tag {
   display:inline-block;border-radius:999px;padding:3px 9px;
@@ -113,25 +87,18 @@ a:hover { text-decoration:underline; }
 .tag.red { background:#ffe6e8;color:#b51e36; }
 .tag.blue { background:#e7f4ff;color:#23638f; }
 .tag.green { background:#e7f7ef;color:#26734d; }
-
-.timeline {
-  border-left:3px solid #ffd1d4;
-  margin:12px 0 4px 9px;padding-left:18px;
-}
+.timeline { border-left:3px solid #ffd1d4;margin:12px 0 4px 9px;padding-left:18px; }
 .event { position:relative;padding:0 0 16px; }
 .event:before {
-  content:"";position:absolute;width:11px;height:11px;
-  border-radius:50%;background:var(--red);
-  left:-25px;top:7px;border:3px solid white;
+  content:"";position:absolute;width:11px;height:11px;border-radius:50%;
+  background:var(--red);left:-25px;top:7px;border:3px solid white;
   box-shadow:0 0 0 2px #ffd1d4;
 }
 .btn {
-  display:inline-block;background:#fff4f3;
-  border:1px solid #f5c7c9;border-radius:12px;
-  padding:8px 11px;font-weight:700;margin:5px 5px 0 0;
+  display:inline-block;background:#fff4f3;border:1px solid #f5c7c9;
+  border-radius:12px;padding:8px 11px;font-weight:700;margin:5px 5px 0 0;
 }
 .btn.primary { background:var(--red);border-color:var(--red);color:white; }
-
 .grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
 .mini { border:1px solid #f0e3e0;border-radius:16px;padding:14px;background:#fff; }
 .mini h3 { font-size:1rem;margin:0 0 5px; }
@@ -141,9 +108,8 @@ a:hover { text-decoration:underline; }
   padding:11px 13px;border-radius:10px;font-size:.9rem;margin-top:12px;
 }
 .shopmark {
-  display:inline-flex;align-items:center;gap:5px;
-  background:#e9f7ee;color:#237349;
-  padding:4px 8px;border-radius:8px;
+  display:inline-flex;align-items:center;gap:5px;background:#e9f7ee;
+  color:#237349;padding:4px 8px;border-radius:8px;
   font-size:.76rem;font-weight:850;
 }
 .checkrow {
@@ -153,13 +119,12 @@ a:hover { text-decoration:underline; }
 .checkrow input { accent-color:var(--red);width:18px;height:18px;margin-top:5px; }
 .checkrow.done label { text-decoration:line-through;color:#9aa2af; }
 .character {
-  display:flex;align-items:center;gap:14px;
-  padding:14px;background:#f8faff;
-  border:1px solid #e5eaf6;border-radius:16px;margin:10px 0;
+  display:flex;align-items:center;gap:14px;padding:14px;
+  background:#f8faff;border:1px solid #e5eaf6;
+  border-radius:16px;margin:10px 0;
 }
 .character .emoji { font-size:2.4rem; }
 footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
-
 @media(max-width:700px) {
   .quick { grid-template-columns:repeat(2,1fr); }
   .grid { grid-template-columns:1fr; }
@@ -174,14 +139,9 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
 
 <header class="hero">
   <div class="kicker">POKÉMON TRAVEL JOURNAL · KYUSHU</div>
-  <h1>⚪ 豪豪的冒險手冊</h1>
+  <h1>⚪ Qian&amp; Rain 的冒險手冊</h1>
   <p>1/4－1/9・福岡 6 天 5 夜<br>
-  帶著寶可夢夥伴，一起探索九州、收集旅行回憶！</p>
-
-  <div class="companions">
-    <div class="companion"><span>🐺</span><span>路卡利歐 Lucario</span></div>
-    <div class="companion"><span>🐸</span><span>泡泡呱蛙 Froakie</span></div>
-  </div>
+  一起探索九州、收集旅行回憶！</p>
 </header>
 
 <section class="quick">
@@ -227,7 +187,6 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
         <span class="tag blue">星宇航空</span>
       </div>
     </div>
-
     <div class="timeline">
       <div class="event">
         <b>14:45｜桃園起飛</b>
@@ -260,7 +219,6 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
         <span class="tag red">早起集合</span>
       </div>
     </div>
-
     <div class="timeline">
       <div class="event">
         <b>08:15｜集合</b>
@@ -323,7 +281,6 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
         <span class="tag red">早起集合</span>
       </div>
     </div>
-
     <div class="timeline">
       <div class="event">
         <b>07:50｜集合</b>
@@ -354,6 +311,18 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
         <h2>1/7｜大濠公園＋天神逛街</h2>
         <span class="tag green">景點</span>
         <span class="tag">自由購物</span>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="event">
+        <b>11:00｜Robata no Ito Okashi</b>
+        <div class="muted">預計 11:00 前往用餐。</div>
+        <div class="muted">地址：2 Chome-3-13 Ropponmatsu, Chuo Ward, Fukuoka, 810-0044, Japan</div>
+        <a class="btn primary" target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Robata+no+Ito+Okashi+2+Chome-3-13+Ropponmatsu+Fukuoka">
+          📍 餐廳導航
+        </a>
       </div>
     </div>
 
@@ -454,7 +423,6 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
           📍 太宰府天滿宮地圖
         </a>
       </div>
-
       <div class="event">
         <b>上午至中午｜寶滿宮竈門神社</b>
         <div class="muted">從太宰府前往竈門神社，參拜並欣賞周邊景色。</div>
@@ -463,7 +431,6 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
           📍 竈門神社地圖
         </a>
       </div>
-
       <div class="event">
         <b>下午｜藥院站周邊</b>
         <div class="muted">返回福岡市區，前往 BBB POTTERS 逛街、選物。</div>
@@ -472,7 +439,6 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
           📍 BBB POTTERS 地圖
         </a>
       </div>
-
       <div class="event">
         <b>晚上｜nikuichi 燒肉</b>
         <div class="muted">
@@ -485,7 +451,6 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
         </a>
       </div>
     </div>
-
     <div class="notice">
       太宰府天滿宮與竈門神社安排在同一天，建議預留兩處之間的交通時間。
       下午回到藥院後再逛 BBB POTTERS，晚上前往 nikuichi 用餐。
@@ -504,7 +469,6 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
         <span class="tag red">回程日</span>
       </div>
     </div>
-
     <div class="timeline">
       <div class="event">
         <b>上午｜櫛田神社</b>
@@ -514,23 +478,19 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
           📍 櫛田神社地圖
         </a>
       </div>
-
       <div class="event">
         <b>中午至下午｜自由活動、取行李</b>
         <div class="muted">可在飯店附近用餐，並預留時間取行李、前往機場。</div>
       </div>
-
       <div class="event">
         <b>19:10｜福岡起飛</b>
         <div class="muted">星宇航空 JX841・FUK → TPE</div>
       </div>
-
       <div class="event">
         <b>20:50｜抵達桃園</b>
         <div class="muted">旅程結束！</div>
       </div>
     </div>
-
     <div class="notice">
       回程日建議不要把市區行程排得太滿。
       請預留前往福岡機場、航空公司報到及安檢時間；
@@ -572,11 +532,21 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
           href="https://www.google.com/maps/search/?api=1&query=The+Full+Full+Hakata">地圖</a>
       </label>
     </div>
+    <div class="checkrow">
+      <input type="checkbox" class="task">
+      <label>
+        <b>Kawaya 雞皮</b>｜1/5 或 1/6 擇一天，日期尚未決定
+        <div class="muted">2 Chome-3-29 Hakataekihigashi, Hakata Ward, Fukuoka, 812-0013, Japan</div>
+        <a target="_blank" rel="noopener"
+          href="https://www.google.com/maps/search/?api=1&query=Kawaya+2+Chome-3-29+Hakataekihigashi+Fukuoka">
+          📍 餐廳地圖
+        </a>
+      </label>
+    </div>
   </div>
 
   <div class="card">
     <h3>🎮 角色商店／主題景點</h3>
-
     <div class="mini">
       <h3><span class="shopmark">寶可夢</span> Pokémon Center FUKUOKA</h3>
       <div class="muted">博多丸井 2F｜官方寶可夢商店。</div>
@@ -606,9 +576,7 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
         購物及入館規定請以官方公告為準。
       </div>
       <a class="btn" target="_blank" rel="noopener"
-        href="https://www.fukuoka-anpanman.jp/en/">
-        官方網站
-      </a>
+        href="https://www.fukuoka-anpanman.jp/en/">官方網站</a>
       <a class="btn" target="_blank" rel="noopener"
         href="https://www.google.com/maps/search/?api=1&query=Fukuoka+Anpanman+Children%27s+Museum">
         📍 地圖
@@ -617,29 +585,8 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
   </div>
 
   <div class="card">
-    <h3>🐾 豪豪的旅行夥伴</h3>
-
-    <div class="character">
-      <div class="emoji">🐺</div>
-      <div>
-        <b>路卡利歐 Lucario</b>
-        <div class="muted">波導的勇者！負責守護旅程、陪伴豪豪探索福岡。</div>
-      </div>
-    </div>
-
-    <div class="character">
-      <div class="emoji">🐸</div>
-      <div>
-        <b>泡泡呱蛙 Froakie</b>
-        <div class="muted">活力滿滿的旅行夥伴，負責收集美食與景點回憶！</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
     <h3>☑️ 自訂旅行待辦</h3>
     <p class="muted">勾選狀態會保存在目前瀏覽器，重新開啟仍可保留。</p>
-
     <div class="checkrow">
       <input type="checkbox" class="task">
       <label>確認護照、機票與訂房資料</label>
@@ -666,8 +613,8 @@ footer { text-align:center;color:#778094;font-size:.82rem;padding:25px 0; }
 </main>
 
 <footer>
-  豪豪的冒險手冊 · Pokémon-inspired travel journal<br>
-  祝豪豪、路卡利歐與泡泡呱蛙旅途愉快！<br>
+  Qian&amp; Rain 的冒險手冊 · Fukuoka travel journal<br>
+  祝 Qian &amp; Rain 旅途愉快！<br>
   <small>行程時間保留彈性，景點及商店資訊請以出發前官方公告為準。</small>
 </footer>
 
@@ -684,7 +631,6 @@ tabs.forEach(btn => {
     panels.forEach(p =>
       p.classList.toggle('active', p.id === btn.dataset.tab)
     );
-
     window.scrollTo({
       top: document.querySelector('.tabs').offsetTop - 8,
       behavior: 'smooth'
@@ -697,9 +643,7 @@ const checks = [...document.querySelectorAll('.task')];
 
 checks.forEach((c, i) => {
   const key = 'haoPokemonAdventureTask' + i;
-
   c.checked = localStorage.getItem(key) === '1';
-
   c.addEventListener('change', () => {
     localStorage.setItem(key, c.checked ? '1' : '0');
     updateProgress();
@@ -709,18 +653,14 @@ checks.forEach((c, i) => {
 function updateProgress() {
   const done = checks.filter(c => c.checked).length;
   const total = checks.length;
-
   document.getElementById('progressText').textContent =
     `已完成 ${done} / ${total} 項`;
-
   document.getElementById('progressBar').style.width =
     (total ? done / total * 100 : 0) + '%';
-
   checks.forEach(c => {
     c.closest('.checkrow')?.classList.toggle('done', c.checked);
   });
 }
-
 updateProgress();
 </script>
 
